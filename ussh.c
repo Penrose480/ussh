@@ -18,7 +18,6 @@
 /*** Prototypes ***/
 
 void die(char *msg);
-void do_nothing(int sig);
 char *ussh_read(void);
 void ussh_catch_signal(void);
 char **ussh_parse(char* text);
@@ -154,7 +153,7 @@ int ussh_execute(char **args)
         perror("cd");
       }
   } else if (strncmp(args[0], "help", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
-      printf("ussh v0.02\nEnter a command.\n");
+      printf("ussh v0.01\nEnter a command.\n");
   /* If not builtin - execute normally */
   } else {
     child = fork();
@@ -177,35 +176,29 @@ void die(char *msg)
   exit(-1);
 }
 
-/** Dummy function **/
-void do_nothing(int sig) 
-{
-  sig = sig;
-}
-
 /** Signal handling - ignore all signals **/
 void ussh_catch_signal(void) 
 {
-  signal(SIGINT, do_nothing);
-  signal(SIGQUIT, do_nothing);
-  signal(SIGTERM, do_nothing);
-  signal(SIGSEGV, do_nothing);
-  signal(SIGSYS, do_nothing);
-  signal(SIGTSTP, do_nothing);
-  signal(SIGHUP, do_nothing);
-  signal(SIGABRT, do_nothing);
-  signal(SIGALRM, do_nothing);
-  signal(SIGILL, do_nothing);
-  signal(SIGPROF, do_nothing);
-  signal(SIGPOLL, do_nothing);
-  signal(SIGPIPE, do_nothing);
-  signal(SIGFPE, do_nothing);
-  signal(SIGTTIN, do_nothing);
-  signal(SIGTTOU, do_nothing);
-  signal(SIGTRAP, do_nothing);
-  signal(SIGBUS, do_nothing);
-  signal(SIGKILL, do_nothing);
-  signal(SIGXCPU, do_nothing);
-  signal(SIGXFSZ, do_nothing);
-  signal(SIGVTALRM, do_nothing);
+  signal(SIGINT, SIG_IGN);
+  signal(SIGQUIT, SIG_IGN);
+  signal(SIGTERM, SIG_IGN);
+  signal(SIGSEGV, SIG_IGN);
+  signal(SIGSYS, SIG_IGN);
+  signal(SIGTSTP, SIG_IGN);
+  signal(SIGHUP, SIG_IGN);
+  signal(SIGABRT, SIG_IGN);
+  signal(SIGALRM, SIG_IGN);
+  signal(SIGILL, SIG_IGN);
+  signal(SIGPROF, SIG_IGN);
+  signal(SIGPOLL, SIG_IGN);
+  signal(SIGPIPE, SIG_IGN);
+  signal(SIGFPE, SIG_IGN);
+  signal(SIGTTIN, SIG_IGN);
+  signal(SIGTTOU, SIG_IGN);
+  signal(SIGTRAP, SIG_IGN);
+  signal(SIGBUS, SIG_IGN);
+  signal(SIGKILL, SIG_IGN);
+  signal(SIGXCPU, SIG_IGN);
+  signal(SIGXFSZ, SIG_IGN);
+  signal(SIGVTALRM, SIG_IGN);
 }
