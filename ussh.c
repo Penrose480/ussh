@@ -197,7 +197,6 @@ void ussh_catch_signal(void)
   signal(SIGTTOU, SIG_IGN);
   signal(SIGTRAP, SIG_IGN);
   signal(SIGBUS, SIG_IGN);
-  signal(SIGKILL, SIG_IGN);
   signal(SIGXCPU, SIG_IGN);
   signal(SIGXFSZ, SIG_IGN);
   signal(SIGVTALRM, SIG_IGN);
