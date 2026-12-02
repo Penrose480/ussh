@@ -74,7 +74,7 @@ char *ussh_read(void)
   sz = BASE_INPUT_SIZE;
   i = 0;
 
-  while ((c = getchar()) != EOF && c != '\n') {
+  while ((c = getchar()) != EOF && c != '\n' && c != '\x03') {
 
     /* Increase buffer size if fully used */
     if (i >= sz) {
