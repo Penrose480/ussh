@@ -77,7 +77,7 @@ char *ussh_read(void)
   while ((c = getchar()) != EOF && c != '\n') {
 
     /* Increase buffer size if fully used */
-    if (i >= sz-5) {
+    if (i >= sz) {
       sz += BASE_INPUT_SIZE;
       input = realloc(input, sizeof(char) * sz);
       if (input == NULL) {
