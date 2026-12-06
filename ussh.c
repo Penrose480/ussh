@@ -11,7 +11,7 @@
 
 #define BASE_TOKENS 10
 #define DELIMIT " \t\r\n\a" 
-#define BASE_INPUT_SIZE 100
+#define BASE_INPUT_SIZE 1000
 #define EXIT_USSH 1 
 #define NO_INPUT NULL
 
@@ -34,7 +34,6 @@ int main(void)
   for (;;) {
     input = ussh_read();
     if (input == NO_INPUT) {
-      free(input);
       continue;
     }
 
@@ -68,7 +67,6 @@ char *ussh_read(void)
     die("calloc");
   }
 
-  fflush(stdout);
   printf("? ");
 
   sz = BASE_INPUT_SIZE;
@@ -97,6 +95,7 @@ char *ussh_read(void)
     putchar('\n');
     exit(0);
   } else {
+    free(input);
     return NO_INPUT; 
   }
 }

@@ -12,7 +12,7 @@ clone directory
 
 make
 ```bash
-    sudo make clean install
+    sudo make install
 ```
 
 run

@@ -9,3 +9,5 @@ clean:
 install: all
 	rm -f /bin/ussh 
 	cp ussh /bin
+debug:
+	gcc ussh.c -g -o ussh -Wall -Wextra -pedantic
