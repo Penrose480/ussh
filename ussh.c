@@ -67,6 +67,7 @@ char *ussh_read(void)
     die("calloc");
   }
 
+  fflush(stdout);
   printf("? ");
 
   sz = BASE_INPUT_SIZE;
