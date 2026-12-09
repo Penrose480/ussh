@@ -179,25 +179,7 @@ void die(char *msg)
 /** Signal handling - ignore all signals **/
 void ussh_catch_signal(void) 
 {
-  signal(SIGINT, SIG_IGN);
-  signal(SIGQUIT, SIG_IGN);
-  signal(SIGTERM, SIG_IGN);
-  signal(SIGSEGV, SIG_IGN);
-  signal(SIGSYS, SIG_IGN);
-  signal(SIGTSTP, SIG_IGN);
-  signal(SIGHUP, SIG_IGN);
-  signal(SIGABRT, SIG_IGN);
-  signal(SIGALRM, SIG_IGN);
-  signal(SIGILL, SIG_IGN);
-  signal(SIGPROF, SIG_IGN);
-  signal(SIGPOLL, SIG_IGN);
-  signal(SIGPIPE, SIG_IGN);
-  signal(SIGFPE, SIG_IGN);
-  signal(SIGTTIN, SIG_IGN);
-  signal(SIGTTOU, SIG_IGN);
-  signal(SIGTRAP, SIG_IGN);
-  signal(SIGBUS, SIG_IGN);
-  signal(SIGXCPU, SIG_IGN);
-  signal(SIGXFSZ, SIG_IGN);
-  signal(SIGVTALRM, SIG_IGN);
+  sigset_t all_signals;
+  sigfillset(&all_signals);
+  sigprocmask(SIG_BLOCK, &all_signals, NULL);
 }
