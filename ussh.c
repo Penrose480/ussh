@@ -34,6 +34,7 @@ int main(void)
   for (;;) {
     input = ussh_read();
     if (input == NO_INPUT) {
+        free(input);
       continue;
     }
 
@@ -96,7 +97,6 @@ char *ussh_read(void)
     putchar('\n');
     exit(0);
   } else {
-    free(input);
     return NO_INPUT; 
   }
 }
