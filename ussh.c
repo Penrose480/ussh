@@ -25,32 +25,32 @@ int ussh_execute(char **args);
 
 int main(void) 
 {
-  char **args;
-  char *input;
+    char **args;
+    char *input;
 
-  ussh_catch_signal();
+    ussh_catch_signal();
 
-  /* Main loop */
-  for (;;) {
-    input = ussh_read();
-    if (input == NO_INPUT) {
+    /* Main loop */
+    for (;;) {
+        input = ussh_read();
+        if (input == NO_INPUT) {
+            free(input);
+            continue;
+        }
+
+        args = ussh_parse(input);
+        if (ussh_execute(args) == EXIT_USSH) {
+            free(input);
+            free(args);
+            break;
+        }
         free(input);
-      continue;
+        free(args);
+
+        wait(NULL);
     }
 
-    args = ussh_parse(input);
-    if (ussh_execute(args) == EXIT_USSH) {
-      free(input);
-      free(args);
-      break;
-    }
-    free(input);
-    free(args);
-
-    wait(NULL);
-  }
-
-  return 0;
+    return 0;
 }
 
 /*** Functions ***/
@@ -58,128 +58,128 @@ int main(void)
 /** Input **/
 char *ussh_read(void)
 {
-  char c;
-  char *input;
-  int sz;
-  int i;
-  input = calloc(BASE_INPUT_SIZE, sizeof(char));
+    char c;
+    char *input;
+    int sz;
+    int i;
+    input = calloc(BASE_INPUT_SIZE, sizeof(char));
 
-  if (input == NULL) {
-    die("calloc");
-  }
-
-  fflush(stdout);
-  printf("? ");
-
-  sz = BASE_INPUT_SIZE;
-  i = 0;
-
-  while ((c = getchar()) != EOF && c != '\n') {
-
-    /* Increase buffer size if fully used */
-    if (i >= sz-1) {
-      sz += BASE_INPUT_SIZE;
-      input = realloc(input, sizeof(char) * sz);
-      if (input == NULL) {
-        die("realloc");
-      }
+    if (input == NULL) {
+        die("calloc");
     }
 
-    input[i] = c;
-    i++;
-  }
+    fflush(stdout);
+    printf("? ");
 
-  if (input[0] != 0) {
-    return input;
-  /* If Control D */
-  } else if (c == EOF) { 
-    free(input);
-    putchar('\n');
-    exit(0);
-  } else {
-    return NO_INPUT; 
-  }
+    sz = BASE_INPUT_SIZE;
+    i = 0;
+
+    while ((c = getchar()) != EOF && c != '\n') {
+
+        /* Increase buffer size if fully used */
+        if (i >= sz-1) {
+          sz += BASE_INPUT_SIZE;
+          input = realloc(input, sizeof(char) * sz);
+          if (input == NULL) {
+            die("realloc");
+          }
+        }
+
+        input[i] = c;
+        i++;
+      }
+
+    if (input[0] != 0) {
+        return input;
+    /* If Control D */
+    } else if (c == EOF) { 
+        free(input);
+        putchar('\n');
+        exit(0);
+    } else {
+        return NO_INPUT; 
+    }
 }
 
 /** Parse **/
 char **ussh_parse(char *text)
 {
-  int i;
-  int tokens;
-  char *token;
-  char **arr = malloc(sizeof(char *) * BASE_TOKENS);
-  if (arr == NULL) {
-    free(text);
-    die("malloc");
-  }
-
-  /* Parse through text */
-  token = strtok(text, DELIMIT);
-  tokens = BASE_TOKENS;
-  i = 0;
-  while (token != NULL) {
-    arr[i] = token;
-    i++;
-
-    /* Increase buffer size if fully used */
-    if (i >= tokens-1) {
-      tokens += BASE_TOKENS;
-      arr = realloc(arr, tokens * sizeof(char *)); 
-      if (arr == NULL) {
+    int i;
+    int tokens;
+    char *token;
+    char **arr = malloc(sizeof(char *) * BASE_TOKENS);
+    if (arr == NULL) {
         free(text);
-        die("realloc");
-      } 
+        die("malloc");
     }
-    token = strtok(NULL, DELIMIT);
-  }
-  arr[i] = NULL;
 
-  return arr;
+    /* Parse through text */
+    token = strtok(text, DELIMIT);
+    tokens = BASE_TOKENS;
+    i = 0;
+    while (token != NULL) {
+        arr[i] = token;
+        i++;
+
+        /* Increase buffer size if fully used */
+        if (i >= tokens-1) {
+          tokens += BASE_TOKENS;
+          arr = realloc(arr, tokens * sizeof(char *)); 
+          if (arr == NULL) {
+            free(text);
+            die("realloc");
+          } 
+        }
+        token = strtok(NULL, DELIMIT);
+    }
+    arr[i] = NULL;
+
+    return arr;
 }
 
 
 /** Execute **/
 int ussh_execute(char **args) 
 {
-  pid_t child;
+    pid_t child;
 
-  /* Execute different builtins based on input */
-  if (strncmp(args[0], "exit", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
-    return EXIT_USSH;
-  } else if (strncmp(args[0], "cd", BASE_INPUT_SIZE) == 0) {
-      if (args[1] == NULL) {
-        chdir("/home");
-      } else if (chdir(args[1]) == -1) {
-        perror("cd");
-      }
-  } else if (strncmp(args[0], "help", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
-      printf("ussh v0.01\nEnter a command.\n");
-  /* If not builtin - execute normally */
-  } else {
-    child = fork();
-    if (child == -1) {
-      die("fork");
-    } else if (child == 0) {
-      if (execvp(args[0], args) == -1) {
-        die(args[0]);
-      }
+    /* Execute different builtins based on input */
+    if (strncmp(args[0], "exit", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
+        return EXIT_USSH;
+    } else if (strncmp(args[0], "cd", BASE_INPUT_SIZE) == 0) {
+          if (args[1] == NULL) {
+            chdir("/home");
+          } else if (chdir(args[1]) == -1) {
+            perror("cd");
+          }
+    } else if (strncmp(args[0], "help", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
+          printf("ussh v0.01\nEnter a command.\n");
+    /* If not builtin - execute normally */
+    } else {
+        child = fork();
+        if (child == -1) {
+          die("fork");
+        } else if (child == 0) {
+          if (execvp(args[0], args) == -1) {
+            die(args[0]);
+          }
+        }
     }
-  }
 
-  return 0;
+    return 0;
 }
 
 /** Error handling **/
 void die(char *msg) 
 {
-  perror(msg);
-  exit(-1);
+    perror(msg);
+    exit(-1);
 }
 
 /** Signal handling - ignore all signals **/
 void ussh_catch_signal(void) 
 {
-  sigset_t all_signals;
-  sigfillset(&all_signals);
-  sigprocmask(SIG_BLOCK, &all_signals, NULL);
+    sigset_t all_signals;
+    sigfillset(&all_signals);
+    sigprocmask(SIG_BLOCK, &all_signals, NULL);
 }
