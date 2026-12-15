@@ -1,6 +1,6 @@
 # USSH
 
-A simple shell wrtten in C.
+A simple shell wrtten in C for Linux.
 
 ## BUILD
 

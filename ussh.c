@@ -147,6 +147,7 @@ int ussh_execute(char **args)
     if (strncmp(args[0], "exit", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
         return EXIT_USSH;
     } else if (strncmp(args[0], "cd", BASE_INPUT_SIZE) == 0) {
+        /* Default to home if no location specified */
           if (args[1] == NULL) {
             chdir("/home");
           } else if (chdir(args[1]) == -1) {
