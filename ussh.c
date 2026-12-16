@@ -148,11 +148,11 @@ int ussh_execute(char **args)
         return EXIT_USSH;
     } else if (strncmp(args[0], "cd", BASE_INPUT_SIZE) == 0) {
         /* Default to home if no location specified */
-          if (args[1] == NULL) {
+        if (args[1] == NULL) {
             chdir("/home");
-          } else if (chdir(args[1]) == -1) {
+        } else if (chdir(args[1]) == -1) {
             perror("cd");
-          }
+        }
     } else if (strncmp(args[0], "help", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
           printf("ussh v0.01\nEnter a command.\n");
     /* If not builtin - execute normally */
