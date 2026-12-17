@@ -21,7 +21,8 @@ void die(char *msg);
 char *ussh_read(void);
 void ussh_catch_signal(void);
 char **ussh_parse(char* text);
-int ussh_execute(char **args);
+int ussh_split_cmd(char **args);
+void ussh_execute(char **args);
 
 int main(void) 
 {
@@ -39,7 +40,7 @@ int main(void)
         }
 
         args = ussh_parse(input);
-        if (ussh_execute(args) == EXIT_USSH) {
+        if (ussh_split_cmd(args) == EXIT_USSH) {
             free(input);
             free(args);
             break;
@@ -139,10 +140,8 @@ char **ussh_parse(char *text)
 
 
 /** Execute **/
-int ussh_execute(char **args) 
+int ussh_split_cmd(char **args) 
 {
-    pid_t child;
-
     /* Execute different builtins based on input */
     if (strncmp(args[0], "exit", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
         return EXIT_USSH;
@@ -157,17 +156,22 @@ int ussh_execute(char **args)
           printf("ussh v0.01\nEnter a command.\n");
     /* If not builtin - execute normally */
     } else {
-        child = fork();
-        if (child == -1) {
-          die("fork");
-        } else if (child == 0) {
-          if (execvp(args[0], args) == -1) {
-            die(args[0]);
-          }
-        }
+        ussh_execute(args);
     }
 
     return 0;
+}
+void ussh_execute(char **args) {
+    pid_t child;
+
+    child = fork();
+    if (child == -1) {
+      die("fork");
+    } else if (child == 0) {
+      if (execvp(args[0], args) == -1) {
+        die(args[0]);
+      }
+    }
 }
 
 /** Error handling **/
