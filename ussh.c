@@ -92,7 +92,7 @@ char *ussh_read(void)
 
     if (input[0] != 0) {
         return input;
-    /* If Control D */
+    /* Control D */
     } else if (c == EOF) { 
         free(input);
         putchar('\n');
@@ -140,9 +140,10 @@ char **ussh_parse(char *text)
 
 
 /** Execute **/
+
+/* decide builtin or regular, then execute  */
 int ussh_split_cmd(char **args) 
 {
-    /* Execute different builtins based on input */
     if (strncmp(args[0], "exit", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
         return EXIT_USSH;
     } else if (strncmp(args[0], "cd", BASE_INPUT_SIZE) == 0) {
@@ -161,6 +162,8 @@ int ussh_split_cmd(char **args)
 
     return 0;
 }
+
+/* Execute command */
 void ussh_execute(char **args) {
     pid_t child;
 
