@@ -57,6 +57,7 @@ int main(void)
 /*** Functions ***/
 
 /** Input **/
+
 char *ussh_read(void)
 {
     char c;
@@ -103,6 +104,7 @@ char *ussh_read(void)
 }
 
 /** Parse **/
+
 char **ussh_parse(char *text)
 {
     int i;
@@ -141,7 +143,7 @@ char **ussh_parse(char *text)
 
 /** Execute **/
 
-/* decide builtin or regular, then execute  */
+/* Decide builtin or regular, then execute  */
 int ussh_split_cmd(char **args) 
 {
     if (strncmp(args[0], "exit", BASE_INPUT_SIZE) == 0 && args[1] == NULL) {
@@ -178,6 +180,7 @@ void ussh_execute(char **args) {
 }
 
 /** Error handling **/
+
 void die(char *msg) 
 {
     perror(msg);
@@ -185,6 +188,7 @@ void die(char *msg)
 }
 
 /** Signal handling - ignore all signals **/
+
 void ussh_catch_signal(void) 
 {
     sigset_t all_signals;
